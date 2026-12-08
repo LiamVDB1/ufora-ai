@@ -33,8 +33,9 @@ dependencies = [
   "fonttools==4.65.0",
   "mcp==2.2.0",
   "playwright==1.62.0",
-  "pypdf==6.18.1",
+  "pypdf==6.21.4",
   "requests==2.34.2",
+  "tzdata==2026.6",
 ]
 
 [project.optional-dependencies]
