@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 import pytest
 from click.testing import CliRunner
 
@@ -339,7 +341,8 @@ def test_session_export_and_import_round_trip(monkeypatch: pytest.MonkeyPatch, t
     result = CliRunner().invoke(cli_module.cli, ["session", "export", str(bundle_path)])
     assert result.exit_code == 0, result.output
     assert "1 sign-in cookies with a token" in result.output
-    assert oct(bundle_path.stat().st_mode & 0o777) == "0o600"
+    if os.name != "nt":
+        assert oct(bundle_path.stat().st_mode & 0o777) == "0o600"
 
     monkeypatch.setattr(session.Path, "home", lambda: server)
     (server / ".d2l").mkdir(parents=True)

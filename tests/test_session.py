@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 
 import pytest
@@ -59,7 +60,8 @@ def test_save_is_private_and_filters_foreign_cookies(home):
 
     path = home / ".d2l" / "session.json"
     assert saved == 1
-    assert path.stat().st_mode & 0o777 == 0o600
+    if os.name != "nt":
+        assert path.stat().st_mode & 0o777 == 0o600
     assert [c["name"] for c in json.loads(path.read_text())["cookies"]] == ["d2lSessionVal"]
 
 
@@ -110,6 +112,7 @@ def test_launch_lock_is_released_after_close_and_failed_launch(home, monkeypatch
         pass
 
 
+@pytest.mark.skipif(os.name == "nt", reason="fcntl profile lock is POSIX-only; Windows relies on Chromium")
 def test_second_browser_waits_for_the_profile_lock(home):
     with (
         session.browser_profile_lock(timeout=1),

@@ -43,7 +43,7 @@ The MCP surface intentionally does **not** submit work, post messages, edit grad
 
 ## Installation
 
-Ufora AI requires Python 3.11+ and a Chromium-family browser for the initial login.
+Ufora AI requires Python 3.11+ and a Chromium-family browser for the initial login. On Windows, the `tzdata` dependency ships with the package so `Europe/Brussels` timezone lookups work without a system IANA database.
 
 ### With `uv` (recommended)
 
@@ -94,6 +94,8 @@ The CLI renews an expired token automatically. MCP tools never touch credential 
 ufora refresh            # renew now; exits non-zero with "Run: ufora login" when the sign-in is gone
 ufora refresh --debug    # same, tracing every page (no secrets) to ~/.d2l/debug/<timestamp>/
 ```
+
+On Windows and macOS, schedule that `ufora refresh` yourself (Task Scheduler, `launchd`, or a short login script). Brightspace tokens last about an hour; without a timer, MCP clients will start failing until you refresh or re-login.
 
 On Linux with systemd, install the bundled user timer (every 30 minutes; it also keeps Ufora's idle timeout from expiring):
 
